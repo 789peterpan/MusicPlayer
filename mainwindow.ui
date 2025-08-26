@@ -1,0 +1,599 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>696</width>
+    <height>690</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>10</width>
+    <height>0</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>MainWindow</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QMainWindow
+{	
+	border-radius:20px;
+}</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="verticalLayout">
+    <property name="spacing">
+     <number>20</number>
+    </property>
+    <property name="leftMargin">
+     <number>6</number>
+    </property>
+    <property name="topMargin">
+     <number>30</number>
+    </property>
+    <item>
+     <widget class="QWidget" name="widget_2" native="true">
+      <property name="sizePolicy">
+       <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
+        <horstretch>99</horstretch>
+        <verstretch>99</verstretch>
+       </sizepolicy>
+      </property>
+      <property name="minimumSize">
+       <size>
+        <width>500</width>
+        <height>500</height>
+       </size>
+      </property>
+      <layout class="QHBoxLayout" name="horizontalLayout_2">
+       <property name="spacing">
+        <number>15</number>
+       </property>
+       <property name="bottomMargin">
+        <number>35</number>
+       </property>
+       <item>
+        <widget class="QWidget" name="widget_4" native="true">
+         <layout class="QVBoxLayout" name="verticalLayout_2">
+          <item>
+           <widget class="QComboBox" name="thmeBox">
+            <property name="styleSheet">
+             <string notr="true">QComboBox {
+    background-color: rgba(255, 255, 255, 180);
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 10px;
+    padding: 4px 10px;
+    padding-right: 30px;
+    min-height: 36px;
+    color: rgb(0, 0, 0);
+    font-family: &quot;Segoe UI&quot;, &quot;Microsoft YaHei&quot;;
+    font-size: 14px;
+}
+
+QComboBox:hover {
+    border-color: rgba(0, 0, 0, 0.30);
+}
+
+QComboBox:focus {
+    border: 1px solid pink;
+    background-color: rgba(255, 255, 255, 200);
+}
+
+QComboBox:disabled {
+    color: rgba(0, 0, 0, 0.40);
+    background-color: rgba(0, 0, 0, 0.04);
+    border-color: rgba(0, 0, 0, 0.08);
+}
+
+QComboBox::drop-down {
+    border: none;
+    subcontrol-origin: padding;
+    subcontrol-position: top right;
+    width: 24px;
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
+}
+
+/* 有图标就保留，没有图标先删掉这段 */
+QComboBox::down-arrow {
+    image: url(:/icons/chevron-down.svg);
+    width: 12px;
+    height: 12px;
+}
+
+QComboBox QAbstractItemView {
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 8px;
+    outline: none;
+    padding: 4px 0;
+}
+
+QComboBox QAbstractItemView::item {
+    min-height: 28px;
+    padding: 4px 8px;
+}
+
+QComboBox QAbstractItemView::item:selected {
+    background: pink;
+    color: #ffffff;
+}
+</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="verticalSpacer">
+            <property name="orientation">
+             <enum>Qt::Vertical</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>20</width>
+              <height>40</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <spacer name="spacer">
+         <property name="orientation">
+          <enum>Qt::Horizontal</enum>
+         </property>
+         <property name="sizeType">
+          <enum>QSizePolicy::Expanding</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>503</width>
+           <height>1000</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+       <item>
+        <widget class="QSlider" name="volumeBtn">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Fixed" vsizetype="Expanding">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="toolTip">
+          <string/>
+         </property>
+         <property name="styleSheet">
+          <string notr="true"/>
+         </property>
+         <property name="minimum">
+          <number>2</number>
+         </property>
+         <property name="maximum">
+          <number>100</number>
+         </property>
+         <property name="value">
+          <number>50</number>
+         </property>
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QListWidget" name="listMusic">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Minimum" vsizetype="Expanding">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="minimumSize">
+          <size>
+           <width>50</width>
+           <height>1</height>
+          </size>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">QListWidget {
+    background-color: rgba(255, 255, 255, 110); /* 半透明白色背景 */
+    border: none;
+	border-radius:20px;
+    font-family: &quot;Microsoft YaHei&quot;;
+    font-size: 14px;
+    color: #000000; /* 默认黑色文字 */
+}
+
+QListWidget::item {
+    padding: 6px 12px;
+    border-bottom: 1px solid #E0E0E0; /* 每行分割线 */
+}
+
+QListWidget::item:hover {
+    background-color: #F5F5F5; /* 鼠标悬停浅灰 */
+}
+
+QListWidget::item:selected {
+    background-color: transparent; /* 选中不改变背景 */
+    color:  #FF69B4;               /* 选中粉色文字 */
+    font-weight: bold;            /* 加粗 */
+}
+</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QWidget" name="widget_3" native="true">
+      <layout class="QHBoxLayout" name="horizontalLayout_3">
+       <property name="spacing">
+        <number>10</number>
+       </property>
+       <item>
+        <widget class="QLabel" name="labelCurrent">
+         <property name="text">
+          <string>00:00</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QSlider" name="sliderMusic">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="toolTip">
+          <string>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;zh&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;style&gt;
+.tooltip {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+  font-family: &quot;Microsoft YaHei&quot;, Arial, sans-serif; /* 控制字体 */
+}
+
+.tooltip .tooltiptext {
+  visibility: hidden;
+  width: 140px;
+  background-color: #333;
+  color: #fff;
+  text-align: center;
+  padding: 5px 8px;
+  border-radius: 4px;
+  font-size: 12px; /* 控制字号 */
+  font-family: &quot;Microsoft YaHei&quot;, Arial, sans-serif; /* 控制字体 */
+  
+  /* 位置 */
+  position: absolute;
+  z-index: 1;
+  bottom: 125%; /* 上方显示 */
+  left: 50%;
+  transform: translateX(-50%);
+  
+  /* 动画 */
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.tooltip:hover .tooltiptext {
+  visibility: visible;
+  opacity: 1;
+}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+  &lt;div class=&quot;tooltiptext&quot;&gt;播放时长&lt;/div&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+</string>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">QSlider::groove:horizontal {
+    height: 4px;                       /* 轨道更细 */
+    background: #E0E0E0;               /* 未播放部分灰色 */
+    border-radius: 2px;
+}
+
+QSlider::sub-page:horizontal {
+    background: #FFB6C1	;               /* 已播放部分浅粉色 */
+    border-radius: 2px;
+}
+
+QSlider::add-page:horizontal {
+    background: #E0E0E0;               /* 未播放部分灰色 */
+    border-radius: 2px;
+}
+
+QSlider::handle:horizontal {
+    width: 12px;                        /* 滑块略小 */
+    height: 12px;
+    background: #FFB6C1;                /* 浅粉色滑块 */
+    border-radius: 6px;                 /* 圆形滑块 */
+    margin: -4px 0;                     /* 居中滑块 */
+}
+
+QSlider::handle:horizontal:hover {
+    background: #FFC0CB;                /* 悬停时更亮的浅粉色 */
+}
+</string>
+         </property>
+         <property name="orientation">
+          <enum>Qt::Horizontal</enum>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="labelTotal">
+         <property name="text">
+          <string>TextLabel</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QWidget" name="widget" native="true">
+      <property name="sizePolicy">
+       <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+        <horstretch>0</horstretch>
+        <verstretch>0</verstretch>
+       </sizepolicy>
+      </property>
+      <property name="minimumSize">
+       <size>
+        <width>50</width>
+        <height>0</height>
+       </size>
+      </property>
+      <layout class="QHBoxLayout" name="horizontalLayout">
+       <item>
+        <widget class="QPushButton" name="prevBtn">
+         <property name="toolTip">
+          <string>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;zh&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;style&gt;
+.tooltip {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+  font-family: &quot;Microsoft YaHei&quot;, Arial, sans-serif; /* 控制字体 */
+}
+
+.tooltip .tooltiptext {
+  visibility: hidden;
+  width: 140px;
+  background-color: #333;
+  color: #fff;
+  text-align: center;
+  padding: 5px 8px;
+  border-radius: 4px;
+  font-size: 12px; /* 控制字号 */
+  font-family: &quot;Microsoft YaHei&quot;, Arial, sans-serif; /* 控制字体 */
+  
+  /* 位置 */
+  position: absolute;
+  z-index: 1;
+  bottom: 125%; /* 上方显示 */
+  left: 50%;
+  transform: translateX(-50%);
+  
+  /* 动画 */
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.tooltip:hover .tooltiptext {
+  visibility: visible;
+  opacity: 1;
+}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+  &lt;div class=&quot;tooltiptext&quot;&gt;上一首&lt;/div&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+</string>
+         </property>
+         <property name="text">
+          <string/>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="playBtn">
+         <property name="toolTip">
+          <string/>
+         </property>
+         <property name="text">
+          <string/>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="nextBtn">
+         <property name="toolTip">
+          <string>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;zh&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;style&gt;
+.tooltip {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+  font-family: &quot;Microsoft YaHei&quot;, Arial, sans-serif; /* 控制字体 */
+}
+
+.tooltip .tooltiptext {
+  visibility: hidden;
+  width: 140px;
+  background-color: #333;
+  color: #fff;
+  text-align: center;
+  padding: 5px 8px;
+  border-radius: 4px;
+  font-size: 12px; /* 控制字号 */
+  font-family: &quot;Microsoft YaHei&quot;, Arial, sans-serif; /* 控制字体 */
+  
+  /* 位置 */
+  position: absolute;
+  z-index: 1;
+  bottom: 125%; /* 上方显示 */
+  left: 50%;
+  transform: translateX(-50%);
+  
+  /* 动画 */
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.tooltip:hover .tooltiptext {
+  visibility: visible;
+  opacity: 1;
+}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+  &lt;div class=&quot;tooltiptext&quot;&gt;下一首&lt;/div&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+</string>
+         </property>
+         <property name="text">
+          <string/>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="modeBtn">
+         <property name="toolTip">
+          <string/>
+         </property>
+         <property name="text">
+          <string/>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="listBtn">
+         <property name="toolTip">
+          <string>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;zh&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;style&gt;
+.tooltip {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+  font-family: &quot;Microsoft YaHei&quot;, Arial, sans-serif; /* 控制字体 */
+}
+
+.tooltip .tooltiptext {
+  visibility: hidden;
+  width: 140px;
+  background-color: #333;
+  color: #fff;
+  text-align: center;
+  padding: 5px 8px;
+  border-radius: 4px;
+  font-size: 12px; /* 控制字号 */
+  font-family: &quot;Microsoft YaHei&quot;, Arial, sans-serif; /* 控制字体 */
+  
+  /* 位置 */
+  position: absolute;
+  z-index: 1;
+  bottom: 125%; /* 上方显示 */
+  left: 50%;
+  transform: translateX(-50%);
+  
+  /* 动画 */
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.tooltip:hover .tooltiptext {
+  visibility: visible;
+  opacity: 1;
+}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+  &lt;div class=&quot;tooltiptext&quot;&gt;播放列表&lt;/div&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+</string>
+         </property>
+         <property name="text">
+          <string/>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="volumeControl">
+         <property name="text">
+          <string/>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="horizontalSpacer">
+         <property name="orientation">
+          <enum>Qt::Horizontal</enum>
+         </property>
+         <property name="sizeType">
+          <enum>QSizePolicy::Preferred</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>200</width>
+           <height>20</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+      </layout>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>696</width>
+     <height>17</height>
+    </rect>
+   </property>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
